@@ -1,42 +1,56 @@
 # Training Overview
 
-## Approach
+## Base model
 
-Adaptive Reasoning Intelligence (ARI) v2 explores preference-based fine-tuning of Qwen3-4B-Base using Direct Preference Optimization (DPO).
+The project uses Qwen3-4B-Base as its starting model.
 
-DPO trains a model using pairs of responses:
-- Chosen response: the preferred answer.
-- Rejected response: the less-preferred answer.
+## Verified project training history
 
-The objective is to make the model favor higher-quality responses according to the preference data.
+The available experiment records include supervised fine-tuning (SFT) experiments. One recorded ARI v2 SFT checkpoint used:
 
-## Workflow
+- Epochs: 5
+- Learning rate: 0.00001
+- Training steps: 1,615
+- Training loss: 0.5725
+- Evaluation loss: 0.8267
 
-1. Prepare and inspect preference datasets.
-2. Filter and validate preference pairs.
-3. Configure the base model and training parameters.
-4. Run DPO fine-tuning experiments.
-5. Evaluate checkpoints using the selected platform evaluation.
-6. Compare results and retain the strongest checkpoint.
+These values describe that recorded SFT experiment. They should only be attributed to the published Hugging Face checkpoint if its original run ID and artifact provenance confirm the match.
 
-## Experiment tracking
+## DPO pipeline smoke test
 
-Record the following for each run:
-- Base model and checkpoint
-- Dataset version and split
+A separate local DPO smoke test was recorded:
+
+- Experiment directory: `experiments/exp01_dpo_lora_r16`
+- Input file: `data/dpo_train.jsonl`
+- Preference pairs: 8
+- Training steps: 2
+- Runtime: 11.95 seconds
+- Loss: approximately 0.6940
+- Adapter output: `experiments/exp01_dpo_lora_r16/final_adapter`
+
+This was a small pipeline validation. It was not a full model-training experiment and is not evidence that the published ARI v2 checkpoint was trained with DPO.
+
+## Published checkpoint: unresolved training details
+
+The Hugging Face model page currently exposes a 4B-parameter Qwen3 safetensors artifact but does not provide a model card or complete training configuration. The exact training method for this specific published checkpoint must be verified using the original AutoScientist run configuration, training logs, and checkpoint lineage.
+
+Until those records are checked, do not describe the published checkpoint as DPO-trained, RLHF-trained, or preference-optimized.
+
+## Reported evaluation result
+
+The project reports a 91.67% win rate from the AutoScientist platform. This is a platform-reported result. It must not be presented as a score from the separate private 250-question benchmark.
+
+## Reproducibility checklist
+
+For the published run, preserve and document:
+
+- Base model and exact revision
+- Training method and trainer configuration
+- Dataset IDs, versions, and splits
 - Number of training examples
-- Epoch count and learning rate
+- Epoch count, learning rate, and optimizer
 - LoRA settings, if used
-- Evaluation protocol and version
-- Number of evaluation trials
-- Result and relevant limitations
+- AutoScientist run ID and evaluation protocol
+- Checkpoint artifact name and checksum
 
-Training settings differ across experiments. Consult the records for the exact checkpoint before reproducing a run.
-
-## Reported result
-
-The strongest reported experiment achieved a 91.67% AutoScientist win rate. This is a platform-reported result and should not be presented as an independently verified private benchmark score.
-
-## Reproducibility
-
-For a reproducible comparison, use the same dataset split, training configuration, model checkpoint, and evaluation protocol. Document any differences between runs.
+Do not fill missing fields by borrowing settings from a different experiment.
