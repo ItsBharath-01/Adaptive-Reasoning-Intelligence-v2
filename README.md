@@ -1,15 +1,18 @@
 # Adaptive Reasoning Intelligence (ARI) v2
 
-Adaptive Reasoning Intelligence (ARI) is an experimental fine-tuned large language model based on **Qwen3-4B-Base**. The project explores preference-based optimization to improve response quality, reasoning, instruction following, and problem-solving.
+Adaptive Reasoning Intelligence (ARI) v2 is an experimental fine-tuned language model based on **Qwen3-4B-Base**. The project explores model fine-tuning and evaluation for reasoning, problem-solving, and instruction following.
 
 ## Model highlights
 
 - **Base model:** Qwen3-4B-Base
-- **Fine-tuning approach:** Direct Preference Optimization (DPO)
-- **Best reported training-platform result:** 91.67% AutoScientist win rate
+- **Model format on Hugging Face:** Safetensors, 4B parameters, F32 (as displayed on the model page)
+- **Training method for the published checkpoint:** Not yet independently confirmed from the public model card or complete run configuration
+- **Best reported AutoScientist result:** 91.67% win rate
 - **Model weights:** Hosted on Hugging Face and Kaggle
 
-The 91.67% figure is the result reported by the AutoScientist training/evaluation platform. It is not an independently verified score on a private benchmark and is not a guarantee of performance on every task.
+The Hugging Face repository currently has no model card describing the training recipe. The public repository metadata identifies the model as a Qwen3 safetensors model, but does not establish that DPO or another preference-optimization method was used. This project therefore does **not** claim that the published checkpoint was trained with DPO.
+
+The 91.67% figure is the result reported by the AutoScientist platform. It is not an independently verified score on the separate private 250-question benchmark.
 
 ## Model downloads
 
@@ -20,33 +23,32 @@ The model weights are hosted on these model platforms rather than duplicated in 
 
 ## Project goals
 
-1. Improve multi-step reasoning and problem-solving.
-2. Encourage higher-quality responses through preference optimization.
-3. Explore the effects of dataset quality and training configurations.
-4. Record experiments and evaluation outcomes transparently.
-5. Make the resulting model accessible for research and experimentation.
+1. Experiment with fine-tuning a compact language model.
+2. Study reasoning, problem-solving, and instruction-following behavior.
+3. Track training configurations and checkpoint results.
+4. Evaluate the published model against a clearly identified baseline.
+5. Document limitations and make the model accessible for research.
 
 ## Training overview
 
-The project uses curated preference data containing preferred and less-preferred response pairs. DPO training optimizes the model to assign greater preference to the selected responses.
+The project history includes supervised fine-tuning (SFT) experiments on Qwen3-4B-Base. A separate, very small local DPO smoke test was also run to validate a training pipeline. That smoke test used only 8 preference pairs and 2 training steps. It was not the source of the published checkpoint's reported result.
 
-Training experiments explored configuration choices such as training duration, learning rate, and parameter-efficient versus full-model fine-tuning. Exact settings vary by run. Refer to the experiment records for the configuration associated with a particular checkpoint.
+The exact training recipe for the currently published Hugging Face checkpoint has not yet been verified against its original AutoScientist run configuration. Until that configuration is recovered, this repository does not label the published checkpoint as DPO-trained or preference-optimized. See [TRAINING.md](TRAINING.md) and [EXPERIMENTS.md](EXPERIMENTS.md).
 
 ## Benchmarking
 
-A free Google Colab runner completed inference on 250 questions from a private ARI reasoning benchmark using a pinned model revision and a Tesla T4 GPU.
+A Google Colab runner has been used to generate responses to a private 250-question reasoning benchmark. The recorded run generated 250 responses, but the saved report showed 0 questions manually reviewed and 250 unreviewed. A scored result is therefore pending.
 
-**Important:** All 250 responses were generated, but the recorded report shows 0 questions manually reviewed and 250 unreviewed. A scored benchmark result is therefore pending. The 91.67% AutoScientist result is separate from this private 250-question evaluation.
+A paired comparison against Qwen3-4B-Base is being prepared. No performance-improvement claim should be made until both models are evaluated under the same conditions and the responses are scored consistently.
 
-See [BENCHMARKING.md](BENCHMARKING.md) for the run details, output files, privacy rules, and next evaluation steps.
+See [BENCHMARKING.md](BENCHMARKING.md) for the workflow, privacy rules, and evaluation status.
 
 ## Repository contents
 
-- `README.md`: Project overview and model links.
-- `MODEL_CARD.md`: Model purpose, intended use, limitations, and evaluation notes.
-- `TRAINING.md`: Training approach and reproducibility guidance.
+- `MODEL_CARD.md`: Model purpose, intended use, limitations, and known provenance.
+- `TRAINING.md`: Verified training information and unresolved details.
 - `EXPERIMENTS.md`: Recorded training experiments.
-- `BENCHMARKING.md`: Private 250-question benchmark workflow and current status.
+- `BENCHMARKING.md`: Private benchmark workflow and current status.
 - `MODEL_DOWNLOAD.md`: Instructions for downloading the published checkpoint.
 - `download_model.py`: Hugging Face model download script.
 - `inference.py`: Local inference entry point.
@@ -57,10 +59,6 @@ See [BENCHMARKING.md](BENCHMARKING.md) for the run details, output files, privac
 
 ARI is an experimental research model. Its outputs may be inaccurate, incomplete, or biased. Verify important information independently. Do not use the model as the sole basis for medical, legal, financial, safety-critical, or other consequential decisions.
 
-## Acknowledgements
+## Base model and licensing
 
-This project builds on the Qwen model family and the open-source machine learning ecosystem.
-
-## License
-
-Check the base model's license and the terms attached to the hosted model artifacts before using or redistributing model weights or derivatives. See the model card for additional notes.
+ARI is derived from Qwen3-4B-Base. Review the base model's license and the terms attached to the hosted model artifacts before using or redistributing the weights.
