@@ -16,7 +16,7 @@ Adaptive Reasoning Intelligence (ARI) v2 is an experimental fine-tuned language 
 
 ## Training method and provenance
 
-The public Hugging Face repository currently has no model card or complete training recipe. Its visible metadata identifies the artifact as a Qwen3 safetensors model, but does not establish the training algorithm.
+The public Hugging Face repository includes a model card and release documentation. Its visible artifact metadata identifies a Qwen3 Safetensors model, but does not by itself establish the training algorithm or exact training recipe.
 
 The project history contains supervised fine-tuning (SFT) experiments. It also contains a separate local DPO pipeline smoke test with 8 preference pairs and 2 training steps. That smoke test validated pipeline execution only. It is not evidence that the published checkpoint was trained using DPO.
 

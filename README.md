@@ -9,7 +9,7 @@ Adaptive Reasoning Intelligence (ARI) is an experimental model-development proje
 | ARI v2 | Hugging Face | [Adaptive-Reasoning-Intelligence-v2](https://huggingface.co/untoldideas/Adaptive-Reasoning-Intelligence-v2) | Qwen3-based, 4B parameters, Safetensors, F32. |
 | ARI v3 | Kaggle | [Adaptive Reasoning Intelligence v3](https://www.kaggle.com/models/itsbharath01/adaptive-reasoning-intelligence-v3) | Separate Kaggle model release. Check its model card and variation details for the exact checkpoint configuration. |
 
-The ARI v2 Hugging Face page currently identifies the artifact as a 4B-parameter Qwen3 Safetensors model with F32 tensor type. At the time this repository documentation was checked, the Hugging Face page displayed “No model card.” Add a complete model card there before treating the release documentation as submission-ready.
+The ARI v2 Hugging Face repository includes a model card covering intended use, limitations, reported evaluation, run metadata, checkpoint details, usage, and licensing cautions. The exact training recipe for the published checkpoint remains unverified. See the live model card for the current release documentation.
 
 ## ARI v2 model information
 

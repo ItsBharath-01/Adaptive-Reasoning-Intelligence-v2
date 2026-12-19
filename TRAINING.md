@@ -32,7 +32,7 @@ This was a small pipeline validation. It was not a full model-training experimen
 
 ## Published checkpoint: unresolved training details
 
-The Hugging Face model page currently exposes a 4B-parameter Qwen3 safetensors artifact but does not provide a model card or complete training configuration. The exact training method for this specific published checkpoint must be verified using the original AutoScientist run configuration, training logs, and checkpoint lineage.
+The Hugging Face model page exposes a 4B-parameter Qwen3 Safetensors artifact and includes a model card. The card does not establish the exact training recipe for this specific published checkpoint. Verify the training method using the original AutoScientist run configuration, training logs, and checkpoint lineage.
 
 Until those records are checked, do not describe the published checkpoint as DPO-trained, RLHF-trained, or preference-optimized.
 
