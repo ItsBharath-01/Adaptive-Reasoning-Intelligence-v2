@@ -1,47 +1,45 @@
-# Adaptive Reasoning Intelligence (ARI) v2
+# Adaptive Reasoning Intelligence (ARI)
 
-Adaptive Reasoning Intelligence (ARI) v2 is an experimental fine-tuned language model based on **Qwen3-4B-Base**. The project explores model fine-tuning and evaluation for reasoning, problem-solving, and instruction following.
+Adaptive Reasoning Intelligence (ARI) is an experimental model-development project focused on reasoning, problem-solving, instruction following, and reproducible evaluation.
 
-## Model highlights
+## Published model releases
 
-- **Base model:** Qwen3-4B-Base
-- **Model format on Hugging Face:** Safetensors, 4B parameters, F32 (as displayed on the model page)
-- **Training method for the published checkpoint:** Not yet independently confirmed from the public model card or complete run configuration
-- **Best reported AutoScientist result:** 91.67% win rate
-- **Model weights:** Hosted on Hugging Face and Kaggle
+| Release | Platform | Link | Notes |
+|---|---|---|---|
+| ARI v2 | Hugging Face | [Adaptive-Reasoning-Intelligence-v2](https://huggingface.co/untoldideas/Adaptive-Reasoning-Intelligence-v2) | Qwen3-based, 4B parameters, Safetensors, F32. |
+| ARI v3 | Kaggle | [Adaptive Reasoning Intelligence v3](https://www.kaggle.com/models/itsbharath01/adaptive-reasoning-intelligence-v3) | Separate Kaggle model release. Check its model card and variation details for the exact checkpoint configuration. |
 
-The Hugging Face repository currently has no model card describing the training recipe. The public repository metadata identifies the model as a Qwen3 safetensors model, but does not establish that DPO or another preference-optimization method was used. This project therefore does **not** claim that the published checkpoint was trained with DPO.
+The ARI v2 Hugging Face page currently identifies the artifact as a 4B-parameter Qwen3 Safetensors model with F32 tensor type. At the time this repository documentation was checked, the Hugging Face page displayed “No model card.” Add a complete model card there before treating the release documentation as submission-ready.
+
+## ARI v2 model information
+
+- **Base model:** [Qwen/Qwen3-4B-Base](https://huggingface.co/Qwen/Qwen3-4B-Base)
+- **Model repository:** [untoldideas/Adaptive-Reasoning-Intelligence-v2](https://huggingface.co/untoldideas/Adaptive-Reasoning-Intelligence-v2)
+- **Artifact format:** Safetensors
+- **Parameter scale:** 4B
+- **Tensor type:** F32
+- **Training method for the published checkpoint:** Not independently confirmed from the public model card or complete original run configuration.
+- **Best reported AutoScientist result:** 91.67% win rate.
 
 The 91.67% figure is the result reported by the AutoScientist platform. It is not an independently verified score on the separate private 250-question benchmark.
 
-## Model downloads
+The public Hugging Face metadata identifies the artifact as a Qwen3 Safetensors model. It does not establish that DPO or another preference-optimization method was used. This project therefore does **not** claim that the published ARI v2 checkpoint was trained with DPO.
 
-- **Hugging Face:** [Adaptive-Reasoning-Intelligence-v2](https://huggingface.co/untoldideas/Adaptive-Reasoning-Intelligence-v2)
-- **Kaggle:** [Adaptive Reasoning Intelligence](https://www.kaggle.com/models/itsbharath01/adaptive-reasoning-intelligence)
+## Training and evaluation status
 
-The model weights are hosted on these model platforms rather than duplicated in this GitHub repository. See [MODEL_DOWNLOAD.md](MODEL_DOWNLOAD.md) for the download script.
+The project history includes supervised fine-tuning (SFT) experiments on Qwen3-4B-Base. A separate, very small local DPO smoke test was run to validate a training pipeline. That smoke test used only 8 preference pairs and 2 training steps. It was not the source of the published checkpoint's reported result.
 
-## Project goals
+The exact training recipe for the published ARI v2 checkpoint has not yet been verified against its original AutoScientist run configuration. Until that configuration is recovered, this repository does not label the published checkpoint as DPO-trained or preference-optimized. See [TRAINING.md](TRAINING.md) and [EXPERIMENTS.md](EXPERIMENTS.md).
 
-1. Experiment with fine-tuning a compact language model.
-2. Study reasoning, problem-solving, and instruction-following behavior.
-3. Track training configurations and checkpoint results.
-4. Evaluate the published model against a clearly identified baseline.
-5. Document limitations and make the model accessible for research.
+A separate private 250-question reasoning benchmark generated 250 responses. The saved report recorded 0 manually reviewed questions and 250 unreviewed questions. A scored benchmark result is therefore pending.
 
-## Training overview
+A paired comparison against Qwen3-4B-Base is being prepared. No performance-improvement claim should be made until both models are evaluated under the same conditions and responses are scored consistently.
 
-The project history includes supervised fine-tuning (SFT) experiments on Qwen3-4B-Base. A separate, very small local DPO smoke test was also run to validate a training pipeline. That smoke test used only 8 preference pairs and 2 training steps. It was not the source of the published checkpoint's reported result.
+## Model usage
 
-The exact training recipe for the currently published Hugging Face checkpoint has not yet been verified against its original AutoScientist run configuration. Until that configuration is recovered, this repository does not label the published checkpoint as DPO-trained or preference-optimized. See [TRAINING.md](TRAINING.md) and [EXPERIMENTS.md](EXPERIMENTS.md).
+For ARI v2, see [MODEL_DOWNLOAD.md](MODEL_DOWNLOAD.md) and [download_model.py](download_model.py).
 
-## Benchmarking
-
-A Google Colab runner has been used to generate responses to a private 250-question reasoning benchmark. The recorded run generated 250 responses, but the saved report showed 0 questions manually reviewed and 250 unreviewed. A scored result is therefore pending.
-
-A paired comparison against Qwen3-4B-Base is being prepared. No performance-improvement claim should be made until both models are evaluated under the same conditions and the responses are scored consistently.
-
-See [BENCHMARKING.md](BENCHMARKING.md) for the workflow, privacy rules, and evaluation status.
+For ARI v3, use the published [Kaggle model page](https://www.kaggle.com/models/itsbharath01/adaptive-reasoning-intelligence-v3). Select the required framework and variation on that page. Do not assume ARI v3 uses the same weights or training configuration as ARI v2.
 
 ## Repository contents
 
@@ -49,7 +47,7 @@ See [BENCHMARKING.md](BENCHMARKING.md) for the workflow, privacy rules, and eval
 - `TRAINING.md`: Verified training information and unresolved details.
 - `EXPERIMENTS.md`: Recorded training experiments.
 - `BENCHMARKING.md`: Private benchmark workflow and current status.
-- `MODEL_DOWNLOAD.md`: Instructions for downloading the published checkpoint.
+- `MODEL_DOWNLOAD.md`: Instructions for downloading the ARI v2 checkpoint.
 - `download_model.py`: Hugging Face model download script.
 - `inference.py`: Local inference entry point.
 - `examples/`: Basic inference example.
@@ -61,4 +59,4 @@ ARI is an experimental research model. Its outputs may be inaccurate, incomplete
 
 ## Base model and licensing
 
-ARI is derived from Qwen3-4B-Base. Review the base model's license and the terms attached to the hosted model artifacts before using or redistributing the weights.
+ARI v2 is based on [Qwen3-4B-Base](https://huggingface.co/Qwen/Qwen3-4B-Base). Review the base model's license and the terms attached to each hosted model artifact before using or redistributing the weights. Check the license and provenance of ARI v3 separately.
