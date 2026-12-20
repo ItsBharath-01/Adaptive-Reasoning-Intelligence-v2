@@ -47,11 +47,20 @@ For ARI v3, use the published [Kaggle model page](https://www.kaggle.com/models/
 - `inference.py`: Local inference entry point.
 - `examples/`: Basic usage examples.
 - `data/README.md`: Dataset handling and provenance policy.
+- `LICENSING.md`: Current license and redistribution review.
 
 ## Responsible use
 
 ARI is an experimental research model. Its outputs may be inaccurate, incomplete, or biased. Verify important information independently. Do not use the model as the sole basis for medical, legal, financial, safety-critical, or other consequential decisions.
 
-## Base model and licensing
+## License and redistribution status
 
-ARI v2 is based on [Qwen3-4B-Base](https://huggingface.co/Qwen/Qwen3-4B-Base). Review the base model license and the terms attached to each hosted artifact before using or redistributing model weights. Check the ARI v3 Kaggle release separately.
+No repository-wide license is currently declared. Do not assume that ARI's source code, model weights, training data, or hosted artifacts share one license.
+
+The upstream Qwen3-4B-Base repository identifies its model under Apache License 2.0. This establishes the published upstream license for the base model, subject to its conditions. It does not, by itself, establish that every ARI artifact, dataset, training contribution, or platform-produced component is cleared for redistribution under Apache 2.0.
+
+Adaption's public platform description says customers own their resulting model weights and can export checkpoints. The specific account terms, applicable agreement, and permissions for this particular AutoScientist run have not been verified. Ownership language alone does not establish the license under which third parties may redistribute the checkpoint.
+
+The Kaggle ARI v3 variation currently displays Apache 2.0 metadata. Treat that label as unverified until the rights for the complete checkpoint and all included materials are confirmed. Do not use it as proof of redistribution permission.
+
+See [LICENSING.md](LICENSING.md) for the evidence reviewed and the remaining checks. Until those checks are complete, do not add an Apache 2.0 LICENSE file or represent the complete ARI project or checkpoint as Apache-2.0 licensed.
