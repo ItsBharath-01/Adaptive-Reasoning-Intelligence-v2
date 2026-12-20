@@ -1,6 +1,6 @@
 # ARI License and Redistribution Review
 
-Review status: PARTIALLY VERIFIED. ARI-specific redistribution clearance remains unresolved.
+Review status: PARTIALLY VERIFIED. Official competition terms located. ARI-specific checkpoint and dataset rights still require artifact-level verification.
 
 Last reviewed: 2026-12-20
 
@@ -22,23 +22,31 @@ The retrieved license text is Apache License 2.0. Its redistribution section per
 
 This finding applies to the upstream Qwen work under that license. It does not automatically clear unrelated data, platform terms, or other materials incorporated into an ARI release.
 
-### 2. Adaption / AutoScientist checkpoint rights
+### 2. Adaption / AutoScientist and Challenge terms
 
-Status: Public ownership statement found. Specific contractual terms not verified.
+Status: Public Challenge terms located. The exact participant acceptance and run-specific agreement have not been verified.
 
-Adaption's public [platform description](https://adaptionlabs.ai/info/what-is-adaption) states that customers own their resulting model weights and can export standard Safetensors checkpoints for deployment elsewhere.
+Adaption's public [platform description](https://adaptionlabs.ai/info/what-is-adaption) states that customers retain ownership of their data, training recipes, and resulting model weights.
 
-The public statement supports the claim that Adaption presents its service as customer-owned checkpoint generation. However, the specific terms accepted for the account and run that produced ARI, any applicable order or service agreement, and the exact scope of the redistribution grant have not been reviewed.
+The official [AutoScientist Challenge Terms & Conditions](https://adaptionlabs.ai/autoscientist-challenge) contain additional, directly relevant clauses:
 
-Checkpoint ownership and permission to redistribute a checkpoint under a particular open-source license are separate questions. Obtain and retain the applicable terms or written confirmation from Adaption before assigning an ARI checkpoint license.
+- Clause 4.1 requires accepted entrants to publish both the adapted fine-tuning dataset and trained model weights publicly to Hugging Face and Kaggle, and to credit AutoScientist.
+- Clause 8.1 requires submissions to be open-sourced under a license approved by Adaption, giving CC BY 4.0 and Apache 2.0 as examples.
+- Clause 8.2 expressly includes both the adapted fine-tuning dataset and trained model weights.
+- The participant warranties require the entrant to have all necessary rights to submit and open-source both the dataset and model weights.
+- Clause 13.4 says the Challenge terms constitute the entire agreement between participants and Adaption in relation to the Competition; clause 13.2 permits amendments with reasonable notice.
+
+These clauses establish a competition submission requirement, not blanket proof that every file in the published ARI checkpoint or dataset qualifies for a chosen license. They also place responsibility on the entrant to possess the necessary third-party rights. The specific accepted entry, version of terms applicable at acceptance, any written approval of the selected license, and any separate account/service terms for the actual AutoScientist run have not been verified.
+
+The public platform ownership statement and the Challenge open-source requirement are relevant evidence. They do not remove the need to verify upstream, dataset, and other third-party rights before choosing a license for the published artifacts.
 
 ### 3. Kaggle ARI v3 metadata
 
 Status: Metadata observed, legal permission not established.
 
-The Kaggle `ari-v3-full-f32` variation was previously observed displaying Apache 2.0 metadata. A platform metadata field is not independent evidence that the uploader had authority to apply that license to every file in the checkpoint.
+The live Kaggle variation `ari-v3-full-f32` was inspected on 2026-12-20. Its current metadata reports `licenseName: Apache 2.0`, `fineTunable: false`, and identifies Qwen/Qwen3-4B-Base as the external base model. The variation's `trainingData` metadata field was empty, although its overview text names Adaption dataset ID `837fdbc7-476d-4668-a85e-689a102a7e83`.
 
-Do not treat the Kaggle label as proof of redistribution rights. Confirm the checkpoint's provenance, applicable Adaption terms, upstream notices, and rights for all included materials. Correct the Kaggle license metadata if the rights review does not support it.
+The Apache 2.0 label is currently unsubstantiated by a completed artifact-level rights audit. Do not treat it as proof of redistribution rights. The connected Kaggle integration exposed a read action for this variation but no supported metadata-update action in this workflow, so the label has not been changed. Once rights are verified, update it to the approved license, or remove the unsupported declaration if Kaggle permits.
 
 ### 4. ARI repository source code
 
@@ -50,11 +58,11 @@ The license for original source code should be considered separately from the li
 
 ### 5. Training data and other included materials
 
-Status: Unverified.
+Status: Not audited. Dataset identifier found, but the dataset contents and license remain unverified.
 
-The license and redistribution permissions for every dataset, synthetic example, preference pair, evaluation artifact, tokenizer/configuration file, and other third-party material included in a release have not been fully audited.
+The Kaggle model variation's live metadata returned an empty `trainingData` list. Its overview names Adaption dataset ID `837fdbc7-476d-4668-a85e-689a102a7e83`, but that identifier alone does not identify a publicly accessible dataset repository or establish its license. No complete dataset manifest, source list, license inventory, or redistribution permission evidence was available in the model variation metadata.
 
-Do not redistribute training data or other third-party content until its license, consent, and redistribution terms have been checked.
+The Challenge terms require entrants to publish the adapted fine-tuning dataset and warrant that they have the necessary rights. That is not a substitute for checking each source dataset and any generated or augmented examples. Audit the actual dataset export, source datasets, synthetic/augmented content, preference pairs, and any third-party assets. Do not redistribute dataset files until each component's license and terms permit it.
 
 ## Release decision
 
@@ -69,17 +77,20 @@ Until the unresolved checks below are completed:
 
 ## Required evidence to close the review
 
-1. Obtain the exact Adaption terms and conditions accepted for the AutoScientist run that generated the published checkpoint.
-2. Obtain written confirmation, if the applicable terms are ambiguous, that the user may publicly redistribute the resulting full checkpoint and identify the permitted license terms.
-3. Verify the checkpoint lineage and the exact files included in the Hugging Face and Kaggle releases.
-4. Audit the training dataset and any other included third-party materials for redistribution rights.
-5. Confirm that required Qwen copyright, license, attribution, and modification notices are preserved.
-6. Decide separately whether to license original ARI source code and under which license.
-7. Only after these checks, update Hugging Face metadata, Kaggle variation metadata, and repository licensing files consistently.
+1. Preserve the exact Challenge terms version and evidence of acceptance for the participant entry, and obtain any Adaption approval of the intended license.
+2. Ask Adaption to confirm in writing that the specific full-parameter checkpoint from run `5482a75c-20d8-4c0f-ae52-121c8dd8b948` may be redistributed publicly, and under which approved license.
+3. Obtain the complete dataset export and manifest for dataset ID `837fdbc7-476d-4668-a85e-689a102a7e83`, including source datasets and per-source licenses.
+4. Verify the checkpoint lineage and exact files included in the Hugging Face and Kaggle releases.
+5. Audit all training data and third-party materials for redistribution rights, including generated or augmented data and tokenizer/configuration files where applicable.
+6. Confirm required Qwen copyright, license, attribution, and modification notices are preserved.
+7. Decide separately whether and how to license original ARI source code.
+8. Only after these checks, update Hugging Face metadata, Kaggle variation metadata, and repository licensing files consistently.
 
 ## Sources reviewed
 
 - Qwen3-4B-Base model page: https://huggingface.co/Qwen/Qwen3-4B-Base
 - Qwen3-4B-Base LICENSE: https://huggingface.co/Qwen/Qwen3-4B-Base/blob/main/LICENSE
 - Adaption public platform description: https://adaptionlabs.ai/info/what-is-adaption
+- Adaption AutoScientist Challenge Terms & Conditions: https://adaptionlabs.ai/autoscientist-challenge
+- Live Kaggle ARI v3 variation metadata, inspected 2026-12-20: https://www.kaggle.com/models/itsbharath01/adaptive-reasoning-intelligence-v3/PyTorch/ari-v3-full-f32
 - ARI v3 Kaggle model page: https://www.kaggle.com/models/itsbharath01/adaptive-reasoning-intelligence-v3
