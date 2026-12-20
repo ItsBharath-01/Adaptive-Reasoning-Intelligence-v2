@@ -24,9 +24,9 @@ This finding applies to the upstream Qwen work under that license. It does not a
 
 ### 2. Adaption / AutoScientist and Challenge terms
 
-Status: Public Challenge terms located. The exact participant acceptance and run-specific agreement have not been verified.
+Status: Public ownership statements and public Challenge terms located. Applicability of the located Challenge terms to this December 2026 run is not established.
 
-Adaption's public [platform description](https://adaptionlabs.ai/info/what-is-adaption) states that customers retain ownership of their data, training recipes, and resulting model weights.
+Adaption's public [platform description](https://adaptionlabs.ai/info/what-is-adaption) states that customers retain ownership of their data, training recipes, and resulting model weights. A newer public [AutoScientist product explanation](https://adaptionlabs.ai/info/fine-tune-a-custom-ai-model-without-an-ml-research-team) describes resulting checkpoints as 100% customer-owned. These statements support Adaption's stated ownership model, but ownership is not the same as an express grant to redistribute a particular checkpoint under Apache 2.0 or another specific license.
 
 The official [AutoScientist Challenge Terms & Conditions](https://adaptionlabs.ai/autoscientist-challenge) contain additional, directly relevant clauses:
 
@@ -36,9 +36,9 @@ The official [AutoScientist Challenge Terms & Conditions](https://adaptionlabs.a
 - The participant warranties require the entrant to have all necessary rights to submit and open-source both the dataset and model weights.
 - Clause 13.4 says the Challenge terms constitute the entire agreement between participants and Adaption in relation to the Competition; clause 13.2 permits amendments with reasonable notice.
 
-These clauses establish a competition submission requirement, not blanket proof that every file in the published ARI checkpoint or dataset qualifies for a chosen license. They also place responsibility on the entrant to possess the necessary third-party rights. The specific accepted entry, version of terms applicable at acceptance, any written approval of the selected license, and any separate account/service terms for the actual AutoScientist run have not been verified.
+Important scope limitation: the located Challenge terms describe a competition period in June-July 2026, while the recorded ARI AutoScientist run is dated December 17, 2026. I have not established that this is the same competition or that those terms govern this run. Do not treat clauses 4.1 and 8.1-8.2 as binding on this ARI release until the user's accepted entry and applicable terms version are confirmed. Even if applicable, these clauses establish a publication requirement and require the entrant to possess third-party rights; they do not prove that every file qualifies for a chosen license. The accepted entry, written license approval, and run-specific account/service terms remain unverified.
 
-The public platform ownership statement and the Challenge open-source requirement are relevant evidence. They do not remove the need to verify upstream, dataset, and other third-party rights before choosing a license for the published artifacts.
+The public platform ownership statements are relevant evidence of Adaption's stated ownership policy. They do not, by themselves, establish the exact license grant or clear upstream, dataset, and other third-party rights. The Challenge terms are retained as a potentially relevant source, not assumed to govern this December run.
 
 ### 3. Kaggle ARI v3 metadata
 
@@ -91,6 +91,7 @@ Until the unresolved checks below are completed:
 - Qwen3-4B-Base model page: https://huggingface.co/Qwen/Qwen3-4B-Base
 - Qwen3-4B-Base LICENSE: https://huggingface.co/Qwen/Qwen3-4B-Base/blob/main/LICENSE
 - Adaption public platform description: https://adaptionlabs.ai/info/what-is-adaption
+- Adaption AutoScientist checkpoint ownership statement: https://adaptionlabs.ai/info/fine-tune-a-custom-ai-model-without-an-ml-research-team
 - Adaption AutoScientist Challenge Terms & Conditions: https://adaptionlabs.ai/autoscientist-challenge
 - Live Kaggle ARI v3 variation metadata, inspected 2026-12-20: https://www.kaggle.com/models/itsbharath01/adaptive-reasoning-intelligence-v3/PyTorch/ari-v3-full-f32
 - ARI v3 Kaggle model page: https://www.kaggle.com/models/itsbharath01/adaptive-reasoning-intelligence-v3
