@@ -43,6 +43,12 @@ The model is intended for research, experimentation, and development involving l
 
 Do not rely on ARI as the sole source for medical, legal, financial, safety-critical, or other consequential decisions. Verify outputs with reliable sources and qualified professionals where appropriate.
 
-## Base model and licensing
+## License and redistribution status
 
-ARI v2 is derived from Qwen3-4B-Base. Review the base model license and the terms on the Hugging Face and Kaggle model pages before using or redistributing the weights. Review ARI v3 licensing and provenance separately.
+The upstream [Qwen3-4B-Base model page](https://huggingface.co/Qwen/Qwen3-4B-Base) identifies the base model as Apache-2.0 licensed and includes an Apache License 2.0 file. That license permits redistribution of the upstream work and derivative works when its conditions are met.
+
+This upstream license finding does not establish that the complete ARI v2 checkpoint is cleared for redistribution under Apache 2.0. The specific Adaption account terms and agreement applicable to the AutoScientist run, the platform's grant covering this checkpoint, and the rights and licenses for all training data and other included materials have not been verified.
+
+Adaption's public platform description states that customers own resulting model weights and can export checkpoints. This is relevant evidence of its stated ownership model, but it is not a substitute for reviewing the specific applicable contract and distribution terms.
+
+No ARI-specific license is asserted in this model card. Do not infer the license of the ARI checkpoint from the base model's license or from a hosting platform's metadata. See [LICENSING.md](LICENSING.md) in the project repository for the review status and remaining checks.
