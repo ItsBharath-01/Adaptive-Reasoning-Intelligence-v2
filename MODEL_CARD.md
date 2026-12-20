@@ -8,37 +8,35 @@ Adaptive Reasoning Intelligence (ARI) v2 is an experimental fine-tuned language 
 
 - Model name: Adaptive Reasoning Intelligence v2
 - Base model: Qwen3-4B-Base
-- Hugging Face format: Safetensors, 4B parameters, F32 as displayed on the model page
+- Architecture family: Qwen3
+- Hugging Face format: Safetensors
+- Parameter scale: approximately 4B
+- Tensor precision shown on the model page: F32
 - Reported AutoScientist result: 91.67% win rate
-- Model hosting:
-  - https://huggingface.co/untoldideas/Adaptive-Reasoning-Intelligence-v2
-  - https://www.kaggle.com/models/itsbharath01/adaptive-reasoning-intelligence
+- Model repository: https://huggingface.co/untoldideas/Adaptive-Reasoning-Intelligence-v2
+- Separate Kaggle release: https://www.kaggle.com/models/itsbharath01/adaptive-reasoning-intelligence-v3
+
+The 91.67% figure is a result reported by the AutoScientist platform. It is not a general accuracy score and does not establish performance across unrelated tasks.
 
 ## Training method and provenance
 
-The public Hugging Face repository includes a model card and release documentation. Its visible artifact metadata identifies a Qwen3 Safetensors model, but does not by itself establish the training algorithm or exact training recipe.
+The public model repository identifies a Qwen3 Safetensors model. Visible artifact metadata does not by itself establish the exact training algorithm or complete training recipe.
 
-The project history contains supervised fine-tuning (SFT) experiments. It also contains a separate local DPO pipeline smoke test with 8 preference pairs and 2 training steps. That smoke test validated pipeline execution only. It is not evidence that the published checkpoint was trained using DPO.
+The project history contains supervised fine-tuning experiments. It also contains a separate local DPO pipeline smoke test using eight preference pairs and two training steps. That smoke test validated pipeline execution only. It is not evidence that the published checkpoint was trained using DPO.
 
-Therefore, the published checkpoint's exact training method remains unverified until the original AutoScientist run configuration and training logs are checked. This model card does not claim DPO, RLHF, or preference optimization for the published checkpoint.
+The exact training recipe for the published checkpoint remains unverified until the original run configuration and training logs are checked. This model card does not claim DPO, RLHF, or preference optimization for the published checkpoint.
 
 ## Intended use
 
-The model is intended for research, experimentation, and evaluation of language-model reasoning and instruction-following behavior. Users should independently test it on tasks relevant to their application.
-
-## Evaluation
-
-The project reports a 91.67% win rate from the AutoScientist platform. This is a platform-reported result, not an independently verified score on the separate private 250-question benchmark.
-
-A separate 250-question benchmark run generated responses, but the saved report showed zero manually reviewed answers. A scored result from that benchmark remains pending.
+The model is intended for research, experimentation, and development involving language generation, reasoning-oriented prompts, and instruction following. Users should test it on tasks relevant to their application.
 
 ## Limitations and risks
 
 - The model may produce incorrect or fabricated information.
-- Reasoning quality can vary across domains and prompt styles.
+- Reasoning quality varies across domains and prompt styles.
 - The model may reflect biases present in its base model or training data.
-- The AutoScientist win rate does not establish performance on all tasks.
-- The exact training recipe for the published checkpoint has not yet been verified.
+- The reported AutoScientist win rate does not establish performance on all tasks.
+- The exact training recipe for the published checkpoint has not been independently verified.
 - The model has not been established as safe for high-stakes use.
 
 ## Responsible use
@@ -47,4 +45,4 @@ Do not rely on ARI as the sole source for medical, legal, financial, safety-crit
 
 ## Base model and licensing
 
-ARI is derived from Qwen3-4B-Base. Review the base model's license and the terms on the Hugging Face and Kaggle model pages before using or redistributing the weights.
+ARI v2 is derived from Qwen3-4B-Base. Review the base model license and the terms on the Hugging Face and Kaggle model pages before using or redistributing the weights. Review ARI v3 licensing and provenance separately.
